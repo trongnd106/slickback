@@ -1,0 +1,16 @@
+{
+  "name": "bsmart-tests",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "End-to-end + algorithm contract tests for BSmart (root-level test folder)",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 specs/",
+    "test:algorithm": "node --test --test-concurrency=1 specs/algorithm.test.mjs",
+    "test:api": "node --test --test-concurrency=1 specs/api.test.mjs",
+    "test:app": "node --test --test-concurrency=1 specs/app.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.47.0"
+  }
+}

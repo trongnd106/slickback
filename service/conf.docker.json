@@ -1,0 +1,7 @@
+{
+  "host": "0.0.0.0",
+  "port": 8001,
+  "storage_dir": "/data/storage",
+  "cors_origins": ["*"],
+  "log_config": "log4go.json"
+}

@@ -1,0 +1,31 @@
+# BSmart — frontend (nginx) + service server (Go, no LLM).
+#   cp app/.env.example app/.env
+#   docker compose up --build
+# Frontend:  http://localhost:8080
+# API:       http://localhost:8001
+
+services:
+  service:
+    build:
+      context: ./service
+    image: bsmart-service
+    restart: unless-stopped
+    # Run as the host user so files written to the mounted storage stay editable.
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      # conf.docker.json binds 0.0.0.0 and stores worksheets under /data/storage.
+      SERVICE_CONFIG: /srv/bsmart/conf.docker.json
+    volumes:
+      - ./service/storage:/data/storage
+    ports:
+      - "8001:8001"
+
+  app:
+    build:
+      context: ./app
+    image: bsmart-app
+    restart: unless-stopped
+    depends_on:
+      - service
+    ports:
+      - "8080:80"

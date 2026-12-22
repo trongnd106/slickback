@@ -1,0 +1,21 @@
+{
+  "console": {
+    "enable": true,
+    "level": "INFO",
+    "pattern": "[%D %T] [%L] (%S) %M"
+  },
+  "files": [
+    {
+      "enable": true,
+      "level": "INFO",
+      "filename": "logs/service.log",
+      "category": "service",
+      "pattern": "[%D %T] [%C] [%L] (%S) %M",
+      "rotate": true,
+      "maxsize": "10M",
+      "maxlines": "100K",
+      "daily": true
+    }
+  ],
+  "sockets": []
+}

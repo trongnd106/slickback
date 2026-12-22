@@ -1,0 +1,15 @@
+# Secrets — only the example env files are committed.
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Internal planning notes — not published.
+plans/idea.md
+
+# Runtime data / build output
+service/storage/
+app/node_modules/
+app/dist/
+service/bsmart-service
+service/logs/
