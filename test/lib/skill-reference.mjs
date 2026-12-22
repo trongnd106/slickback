@@ -246,10 +246,14 @@ export function validateProblem(problem, scope, tables = parseSkillTables()) {
       run2 = s.R;
     });
   }
-  const wantLessons = [...new Set(lessons)].sort((a, b) => a - b);
-  const gotLessons = [...(problem.lessons_used || [])].sort((a, b) => a - b);
-  if (JSON.stringify(wantLessons) !== JSON.stringify(gotLessons)) {
-    issues.push(`lessons_used ${JSON.stringify(gotLessons)} != ${JSON.stringify(wantLessons)}`);
+  // lessons_used is optional on loose fixtures (the skill's sample JSON omits
+  // it); enforce it whenever the engine supplies it.
+  if (Array.isArray(problem.lessons_used)) {
+    const wantLessons = [...new Set(lessons)].sort((a, b) => a - b);
+    const gotLessons = [...problem.lessons_used].sort((a, b) => a - b);
+    if (JSON.stringify(wantLessons) !== JSON.stringify(gotLessons)) {
+      issues.push(`lessons_used ${JSON.stringify(gotLessons)} != ${JSON.stringify(wantLessons)}`);
+    }
   }
   return issues;
 }

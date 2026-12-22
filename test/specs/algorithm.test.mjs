@@ -4,6 +4,8 @@
 
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { startService, postJSON, api, parseSSE } from '../lib/harness.mjs';
 import * as ref from '../lib/skill-reference.mjs';
 
@@ -67,6 +69,30 @@ test('SKILL.md §7 worked example: 41 − 13 is BL lesson 12', () => {
     { mode: 'upto', n: 12 },
   );
   assert.deepEqual(issues, []);
+});
+
+test('every hand-worked problem in the skill sample classifies exactly per the tables', () => {
+  const fx = JSON.parse(
+    readFileSync(path.join(ref.REPO_ROOT, 'skills/bsmart-mental-math-worksheet/worksheet_n11.json'), 'utf8'),
+  );
+  assert.equal(fx.length, 20);
+  const tables = ref.parseSkillTables();
+  for (const p of fx) {
+    const parsed = ref.parseProblem(p.problem);
+    p.steps.forEach((st, idx) => {
+      const label = p.problem;
+      const got = ref.classAtoms(parsed.ops[idx], st.x, st.b, tables);
+      assert.ok(got, `${label}: (${parsed.ops[idx]} x=${st.x}, b=${st.b}) has no table cell`);
+      assert.equal(got.technique, st.technique, `${label} step ${st.step} technique`);
+      assert.equal(got.lesson, st.lesson, `${label} step ${st.step} lesson`);
+    });
+    let run = parsed.numbers[0];
+    for (let i = 0; i < parsed.ops.length; i++) {
+      run = parsed.ops[i] === '+' ? run + parsed.numbers[i + 1] : run - parsed.numbers[i + 1];
+      assert.equal(run, p.steps[i].R, `${p.problem} step ${i + 1} result`);
+    }
+    assert.equal(run, p.final_result, `${p.problem} final`);
+  }
 });
 
 test('canonical tables: 179 atoms, add 90 / sub 89, unknown pair absent', () => {

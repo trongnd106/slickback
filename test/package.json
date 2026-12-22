@@ -5,7 +5,7 @@
   "type": "module",
   "description": "End-to-end + algorithm contract tests for BSmart (root-level test folder)",
   "scripts": {
-    "test": "node --test --test-concurrency=1 specs/",
+    "test": "node --test --test-concurrency=1 specs/*.test.mjs",
     "test:algorithm": "node --test --test-concurrency=1 specs/algorithm.test.mjs",
     "test:api": "node --test --test-concurrency=1 specs/api.test.mjs",
     "test:app": "node --test --test-concurrency=1 specs/app.test.mjs"

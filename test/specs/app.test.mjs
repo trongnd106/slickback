@@ -189,10 +189,17 @@ test('advanced params: count=12, 2-digit operands, prefer subtraction reach the 
   try {
     await page.locator('.advanced-params summary').click();
     await page.locator('#count-input').fill('12');
-    await page.locator('.digit-chips [aria-label="Số chữ số"] button', { hasText: '2 chữ số' }).click();
-    // digits defaults are [1,2,3]; clicking 2 leaves [1,2], so click 1 and 3 off
-    await page.locator('.digit-chips [aria-label="Số chữ số"] button', { hasText: '1 chữ số' }).click();
-    await page.locator('.digit-chips [aria-label="Số chữ số"] button', { hasText: '3 chữ số' }).click();
+    // digits default to [1,2,3]: toggle 1 and 3 off to keep only 2-digit operands
+    await page.locator('.digit-chips[aria-label="Số chữ số"] button', { hasText: '1 chữ số' }).click();
+    await page.locator('.digit-chips[aria-label="Số chữ số"] button', { hasText: '3 chữ số' }).click();
+    const pressed = await page.$$eval('.digit-chips[aria-label="Số chữ số"] button', (els) =>
+      els.map((e) => [e.textContent.trim(), e.getAttribute('aria-pressed')]),
+    );
+    assert.deepEqual(pressed, [
+      ['1 chữ số', 'false'],
+      ['2 chữ số', 'true'],
+      ['3 chữ số', 'false'],
+    ]);
     await page.locator('[aria-label="Ưu tiên toán tử"] button', { hasText: 'Ưu tiên trừ' }).click();
     assert.equal(await page.locator('.form-hint').textContent(), '12 phép tính · cộng & trừ');
 

@@ -23,6 +23,7 @@ hệ thống sinh đề, kiểm chứng, lưu và cho tải PDF/Word/Markdown/JS
 app/        Frontend React 18 + Vite + TypeScript (strict, noUnusedLocals)
 service/    Backend Go thuần (port 8001): engine tất định không LLM
   storage/  Thư viện đề runtime (worksheets/<id>/ + index.json) — không sửa tay, không commit
+test/       Bộ test e2e & contract ngang cấp app/: oracle từ SKILL.md + Playwright (Chrome hệ thống)
 skills/     SKILL.md + references/bsmart-rule.md (nguồn chân lý nghiệp vụ)
 plans/      idea.md
 ```
@@ -146,12 +147,24 @@ PATH=$HOME/.nvm/versions/node/v22.12.0/bin:$PATH pnpm dev      # 5173
 PATH=$HOME/.nvm/versions/node/v22.12.0/bin:$PATH pnpm build    # tsc -b && vite build → dist/
 ```
 
+Test e2e / contract (folder `test/` ngang cấp `app/`):
+
+```bash
+cd test
+PATH=$HOME/.nvm/versions/node/v22.12.0/bin:$PATH pnpm install   # lần đầu
+PATH=$HOME/.nvm/versions/node/v22.12.0/bin:$PATH pnpm test      # 40+ test: algorithm, api, app
+```
+
 Docker: `docker compose up --build` (services `service`, `app`; thư viện mount `./service/storage`).
 
 ## 6. Quy ước khi làm việc
 
 - Sửa quy tắc/generator/validator → chạy `go test ./...` trong `service/`; thêm test vào `internal/<package>/*_test.go`
   tương ứng (thuần tất định). Giữ coverage 100% khi sửa generator.
+- Sửa hành vi API/UI/thuật toán → chạy thêm bộ test `test/`: `cd test && PATH=$HOME/.nvm/versions/node/v22.12.0/bin:$PATH pnpm test`
+  (`specs/algorithm.test.mjs` đối chiếu SKILL.md bằng oracle độc lập `test/lib/skill-reference.mjs`;
+  `specs/api.test.mjs`; `specs/app.test.mjs` Playwright + `/usr/bin/google-chrome`). Test tự dựng service + storage tạm,
+  không đụng `service/storage/` thật. Viết test RED trước khi sửa code (TDD).
 - Sửa frontend → `pnpm build` (strict, `noUnusedLocals`) phải sạch; giữ phong cách hiện có trong
   `styles.css` (font Be Vietnam Pro + Literata đã bundle qua `@fontsource`, không gọi font CDN).
 - Việc UI/UX lớn: tham khảo skill `react-best-practices` và `frontend-design` (trong `~/.claude/skills`).

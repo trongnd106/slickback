@@ -6,6 +6,7 @@
 app/        Frontend React 18 + Vite + TypeScript (strict) — form, thư viện, xem/tải đề
 service/    Backend Go tất định (cổng 8001): engine generator + API + render file
   storage/  Thư viện đề đã lưu (worksheets/<id>/ + index.json), không commit
+test/       Bộ test e2e/contract (oracle SKILL.md + API + Playwright) — xem test/README.md
 skills/     Nguồn chân lý nghiệp vụ (SKILL.md + references/bsmart-rule.md)
 CLAUDE.md   Hướng dẫn cho coding agent (luật chơi & bất biến)
 ```
@@ -48,8 +49,9 @@ docker compose up --build
 ## Kiểm thử
 
 ```bash
-cd service && PATH=$HOME/.local/go/bin:$PATH go test ./...   # test Go (bảng quy tắc, sinh đề, API, artifact)
+cd service && PATH=$HOME/.local/go/bin:$PATH go test ./...   # unit test Go (bảng quy tắc, sinh đề, API, artifact)
 cd app && PATH=$HOME/.nvm/versions/node/v22.12.0/bin:$PATH pnpm build   # tsc strict + vite build
+cd test && PATH=$HOME/.nvm/versions/node/v22.12.0/bin:$PATH pnpm test   # e2e + contract: thuật toán theo SKILL.md, API, UI (Playwright)
 ```
 
 Kiểm tra nhanh API (khi server đang chạy):
