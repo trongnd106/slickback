@@ -1,4 +1,4 @@
-# BSmart — soạn đề luyện tính nhẩm bàn tính soroban
+# Soạn đề luyện tính nhẩm bàn tính soroban
 
 ## Cấu trúc
 
